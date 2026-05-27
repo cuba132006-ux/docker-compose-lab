@@ -48,6 +48,55 @@
     mysqli_close($conn);
 
     ?>
-    </div>
+    <hr>
+
+<h2>PostgreSQL data</h2>
+
+<?php
+
+try {
+
+    $pdo = new PDO(
+
+        "pgsql:host=postgresql;port=5432;dbname=myPgDb",
+
+        "user",
+
+        "test"
+
+    );
+
+    $result = $pdo->query("SELECT * FROM users_pg");
+
+    echo "<table border='1'>";
+
+    echo "<tr><th>ID</th><th>Name</th></tr>";
+
+    foreach ($result as $row) {
+
+        echo "<tr>";
+
+        echo "<td>".$row['id']."</td>";
+
+        echo "<td>".$row['name']."</td>";
+
+        echo "</tr>";
+
+    }
+
+    echo "</table>";
+
+} catch (PDOException $e) {
+
+    echo "PostgreSQL error: " . $e->getMessage();
+
+}
+
+?>
+
+</div>
+
 </body>
-</html>
+
+</html> 
+   
